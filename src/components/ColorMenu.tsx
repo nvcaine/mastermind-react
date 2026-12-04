@@ -52,7 +52,6 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
             <View style={styles.dock}>
                 {/* Header hint */}
                 <View style={styles.dockHeader}>
-                    <Text style={styles.dockTitle}>SELECT PEG COLOR</Text>
                     <TouchableOpacity
                         activeOpacity={0.7}
                         onPress={onUndo}
@@ -110,16 +109,10 @@ const styles = StyleSheet.create({
     },
     dockHeader: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'flex-end',
         alignItems: 'center',
         marginBottom: 8,
         paddingHorizontal: 6
-    },
-    dockTitle: {
-        fontSize: 11,
-        fontWeight: '700',
-        letterSpacing: 1,
-        color: '#94A3B8'
     },
     undoButton: {
         flexDirection: 'row',
