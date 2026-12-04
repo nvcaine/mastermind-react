@@ -28,23 +28,6 @@ const LevelHeading: PropComponent<LevelHeadingProps> = (
                     </Text>
                 </View>
             </View>
-
-            {/* Bottom row: Mini clue legend for quick reference */}
-            <View style={styles.legendRow}>
-                <Text style={styles.legendIntro}>Clues:</Text>
-                <View style={styles.legendItem}>
-                    <View style={styles.exactDot}>
-                        <FontAwesome name="check" size={9} color="#10B981" />
-                    </View>
-                    <Text style={styles.legendText}>Right Position</Text>
-                </View>
-                <View style={styles.legendItem}>
-                    <View style={styles.offsetDot}>
-                        <FontAwesome name="repeat" size={8} color="#F59E0B" />
-                    </View>
-                    <Text style={styles.legendText}>Wrong Position</Text>
-                </View>
-            </View>
         </View>
     );
 };
@@ -80,46 +63,6 @@ const styles = StyleSheet.create({
         fontWeight: '800',
         color: '#FBBF24',
         letterSpacing: 0.8
-    },
-    legendRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginTop: 8,
-        paddingTop: 6,
-        borderTopWidth: 1,
-        borderTopColor: 'rgba(255, 255, 255, 0.04)',
-        gap: 12
-    },
-    legendIntro: {
-        fontSize: 11,
-        color: '#64748B',
-        fontWeight: '600'
-    },
-    legendItem: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 4
-    },
-    exactDot: {
-        width: 14,
-        height: 14,
-        borderRadius: 7,
-        backgroundColor: 'rgba(16, 185, 129, 0.2)',
-        alignItems: 'center',
-        justifyContent: 'center'
-    },
-    offsetDot: {
-        width: 14,
-        height: 14,
-        borderRadius: 7,
-        backgroundColor: 'rgba(245, 158, 11, 0.2)',
-        alignItems: 'center',
-        justifyContent: 'center'
-    },
-    legendText: {
-        fontSize: 11,
-        color: '#94A3B8',
-        fontWeight: '500'
     }
 });
 
