@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     },
     topRow: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'center',
         alignItems: 'center'
     },
     levelBadge: {
