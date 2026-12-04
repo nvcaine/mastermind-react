@@ -26,6 +26,7 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
     const { set, hideLabels, attemptIndex, totalSlots, onUndo } = props;
     const { width } = useWindowDimensions();
     const pegSize = width < 640 ? getPegSize(totalSlots) : 42;
+    const hasSelectedColors = (set?.colors?.length ?? 0) > 0;
 
     // Build display colors padded with empty sockets if needed
     let displayColors = set?.colors ?? [];
@@ -71,7 +72,11 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
                     <TouchableOpacity
                         activeOpacity={0.7}
                         onPress={onUndo}
-                        style={styles.undoButton}
+                        disabled={!hasSelectedColors}
+                        style={[
+                            styles.undoButton,
+                            !hasSelectedColors && styles.undoButtonDisabled
+                        ]}
                     >
                         <FontAwesome name="undo" size={14} color="#94A3B8" />
                     </TouchableOpacity>
@@ -211,6 +216,9 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         paddingHorizontal: 10,
         paddingVertical: 6
+    },
+    undoButtonDisabled: {
+        opacity: 0.35
     },
     activePill: {
         visibility: 'hidden',
