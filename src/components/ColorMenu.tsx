@@ -50,19 +50,31 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
                 });
             }
         );
+
+        return () => {
+            addSub.remove();
+        };
+    }, [emitter, colorsLength]);
+
+    useEffect(() => {
         const undoSub = emitter.addListener(Events.UNDO_COLOR, () => {
             setSelectedColors((prev) => prev.slice(0, -1));
         });
+
+        return () => {
+            undoSub.remove();
+        };
+    }, [emitter]);
+
+    useEffect(() => {
         const resetSub = emitter.addListener(Events.RESET_SETS, () => {
             setSelectedColors([]);
         });
 
         return () => {
-            addSub.remove();
-            undoSub.remove();
             resetSub.remove();
         };
-    }, [emitter, colorsLength]);
+    }, [emitter]);
     const hexCodes: string[] = Object.values(HexCodes).slice(
         0,
         availableColors
