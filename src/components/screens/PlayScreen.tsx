@@ -153,6 +153,7 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
                 <ColorMenu
                     emitter={eventEmitter}
                     availableColors={currentLevel.availableColors}
+                    colorsLength={currentLevel.colorsLength}
                 />
             </View>
         </SafeAreaView>

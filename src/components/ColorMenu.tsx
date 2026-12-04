@@ -1,13 +1,10 @@
-import { JSX } from 'react';
+import { JSX, useEffect, useState } from 'react';
 import {
     NativeEventEmitter,
     StyleSheet,
-    TouchableOpacity,
     View,
-    Text,
     useWindowDimensions
 } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import ColorList from '@/components/ColorList';
 import { HexCodes } from '@/constants/HexCodes';
 import { ParamCallback, Events } from '@/constants/Events';
@@ -16,6 +13,7 @@ import { PropComponent, Props } from '@/components/PropComponent';
 interface ColorMenuProps extends Props {
     emitter: NativeEventEmitter;
     availableColors: number;
+    colorsLength?: number;
 }
 
 type PressHandler = (emitter: NativeEventEmitter) => ParamCallback<string>;
@@ -31,7 +29,52 @@ const getOnPressHandler: PressHandler = (
 const ColorMenu: PropComponent<ColorMenuProps> = (
     props: ColorMenuProps
 ): JSX.Element => {
-    const { emitter, availableColors } = props;
+    const { emitter, availableColors, colorsLength } = props;
+    const [selectedColors, setSelectedColors] = useState<string[]>([]);
+
+    useEffect(() => {
+        setSelectedColors([]);
+    }, [availableColors, colorsLength]);
+
+    useEffect(() => {
+        const addSub = emitter.addListener(
+            Events.ADD_COLOR,
+            (hexCode: string) => {
+                setSelectedColors((prev) => {
+                    if (prev.includes(hexCode)) return prev;
+                    const next = prev.concat(hexCode);
+                    if (colorsLength && next.length >= colorsLength) {
+                        return [];
+                    }
+                    return next;
+                });
+            }
+        );
+
+        return () => {
+            addSub.remove();
+        };
+    }, [emitter, colorsLength]);
+
+    useEffect(() => {
+        const undoSub = emitter.addListener(Events.UNDO_COLOR, () => {
+            setSelectedColors((prev) => prev.slice(0, -1));
+        });
+
+        return () => {
+            undoSub.remove();
+        };
+    }, [emitter]);
+
+    useEffect(() => {
+        const resetSub = emitter.addListener(Events.RESET_SETS, () => {
+            setSelectedColors([]);
+        });
+
+        return () => {
+            resetSub.remove();
+        };
+    }, [emitter]);
     const hexCodes: string[] = Object.values(HexCodes).slice(
         0,
         availableColors
@@ -43,32 +86,16 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const topRowColors = isSplit ? hexCodes.slice(0, topRowCount) : hexCodes;
     const bottomRowColors = isSplit ? hexCodes.slice(topRowCount) : [];
 
-    const onUndo = (): void => {
-        emitter.emit(Events.UNDO_COLOR);
-    };
-
     return (
         <View style={styles.dockWrapper}>
             <View style={styles.dock}>
-                {/* Header hint */}
-                <View style={styles.dockHeader}>
-                    <Text style={styles.dockTitle}>SELECT PEG COLOR</Text>
-                    <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={onUndo}
-                        style={styles.undoButton}
-                    >
-                        <FontAwesome name="undo" size={13} color="#94A3B8" />
-                        <Text style={styles.undoText}>Undo</Text>
-                    </TouchableOpacity>
-                </View>
-
                 {/* Color swatches */}
                 <View style={styles.paletteContainer}>
                     <View style={styles.paletteRow}>
                         <ColorList
                             colors={topRowColors}
                             onPress={onPress}
+                            disabledColors={selectedColors}
                             size={38}
                         />
                     </View>
@@ -77,6 +104,7 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
                             <ColorList
                                 colors={bottomRowColors}
                                 onPress={onPress}
+                                disabledColors={selectedColors}
                                 size={38}
                             />
                         </View>
@@ -107,35 +135,6 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.3,
         shadowRadius: 6,
         elevation: 6
-    },
-    dockHeader: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 8,
-        paddingHorizontal: 6
-    },
-    dockTitle: {
-        fontSize: 11,
-        fontWeight: '700',
-        letterSpacing: 1,
-        color: '#94A3B8'
-    },
-    undoButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 5,
-        backgroundColor: 'rgba(255, 255, 255, 0.06)',
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-        borderWidth: 1,
-        borderRadius: 12,
-        paddingHorizontal: 10,
-        paddingVertical: 4
-    },
-    undoText: {
-        fontSize: 12,
-        color: '#CBD5E1',
-        fontWeight: '600'
     },
     paletteContainer: {
         alignItems: 'center',

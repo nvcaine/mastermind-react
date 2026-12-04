@@ -8,12 +8,13 @@ interface ColorListProps extends Props {
     colors: string[];
     onPress?: ParamCallback<string>;
     size?: number;
+    disabledColors?: string[];
 }
 
 const ColorList: PropComponent<ColorListProps> = (
     props: ColorListProps
 ): JSX.Element => {
-    const { colors, disabled, onPress, size } = props;
+    const { colors, disabled, disabledColors, onPress, size } = props;
 
     if (!colors || !Array.isArray(colors)) {
         return <View style={styles.container} />;
@@ -26,7 +27,7 @@ const ColorList: PropComponent<ColorListProps> = (
                     color={hexCode}
                     key={index}
                     size={size}
-                    disabled={disabled}
+                    disabled={disabled || disabledColors?.includes(hexCode)}
                     onPress={(): void =>
                         onPress ? onPress(hexCode) : undefined
                     }

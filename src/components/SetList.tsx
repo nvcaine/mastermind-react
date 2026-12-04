@@ -228,6 +228,7 @@ const SetList: PropComponent<SetListProps> = (
                     hideLabels={true}
                     attemptIndex={sets.length}
                     totalSlots={currentLevel.colorsLength}
+                    onUndo={() => emitter.emit(Events.UNDO_COLOR)}
                 />
             </ScrollView>
         </View>

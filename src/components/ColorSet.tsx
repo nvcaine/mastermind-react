@@ -1,5 +1,5 @@
 import { JSX } from 'react';
-import { StyleSheet, View, Text, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, useWindowDimensions } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import ColorList from '@/components/ColorList';
 import { SetData } from '@/constants/HexCodes';
@@ -10,6 +10,7 @@ interface EvaluatedSetProps extends Props {
     hideLabels?: boolean;
     attemptIndex?: number;
     totalSlots?: number;
+    onUndo?: () => void;
 }
 
 const getPegSize = (totalSlots?: number): number => {
@@ -22,9 +23,10 @@ const getPegSize = (totalSlots?: number): number => {
 const ColorSet: PropComponent<EvaluatedSetProps> = (
     props: EvaluatedSetProps
 ): JSX.Element => {
-    const { set, hideLabels, attemptIndex, totalSlots } = props;
+    const { set, hideLabels, attemptIndex, totalSlots, onUndo } = props;
     const { width } = useWindowDimensions();
     const pegSize = width < 640 ? getPegSize(totalSlots) : 42;
+    const hasSelectedColors = (set?.colors?.length ?? 0) > 0;
 
     // Build display colors padded with empty sockets if needed
     let displayColors = set?.colors ?? [];
@@ -59,7 +61,7 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
             <View style={styles.pegsContainer}>
                 <ColorList
                     colors={displayColors}
-                    disabled={true}
+                    disabled={false}
                     size={pegSize}
                 />
             </View>
@@ -67,16 +69,17 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
             {/* Right: Clue badges or Active Indicator */}
             <View style={styles.cluesContainer}>
                 {hideLabels ? (
-                    <>
-                        <View style={styles.activePill}>
-                            <View style={styles.activeDot} />
-                            <Text style={styles.activeLabel}>Pick</Text>
-                        </View>
-                        <View style={styles.activePill}>
-                            <View style={styles.activeDot} />
-                            <Text style={styles.activeLabel}>Pick</Text>
-                        </View>
-                    </>
+                    <TouchableOpacity
+                        activeOpacity={0.7}
+                        onPress={onUndo}
+                        disabled={!hasSelectedColors}
+                        style={[
+                            styles.undoButton,
+                            !hasSelectedColors && styles.undoButtonDisabled
+                        ]}
+                    >
+                        <FontAwesome name="undo" size={14} color="#94A3B8" />
+                    </TouchableOpacity>
                 ) : (
                     <View style={styles.clueBadgesRow}>
                         {/* Exact match badge */}
@@ -203,6 +206,19 @@ const styles = StyleSheet.create({
         color: '#FBBF24',
         fontSize: 12,
         fontWeight: 'bold'
+    },
+    undoButton: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.06)',
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+        borderWidth: 1,
+        borderRadius: 12,
+        paddingHorizontal: 10,
+        paddingVertical: 6
+    },
+    undoButtonDisabled: {
+        opacity: 0.35
     },
     activePill: {
         visibility: 'hidden',
