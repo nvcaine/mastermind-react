@@ -1,4 +1,4 @@
-import { JSX } from 'react';
+import { JSX, useEffect, useState } from 'react';
 import {
     NativeEventEmitter,
     StyleSheet,
@@ -13,6 +13,7 @@ import { PropComponent, Props } from '@/components/PropComponent';
 interface ColorMenuProps extends Props {
     emitter: NativeEventEmitter;
     availableColors: number;
+    colorsLength?: number;
 }
 
 type PressHandler = (emitter: NativeEventEmitter) => ParamCallback<string>;
@@ -28,7 +29,40 @@ const getOnPressHandler: PressHandler = (
 const ColorMenu: PropComponent<ColorMenuProps> = (
     props: ColorMenuProps
 ): JSX.Element => {
-    const { emitter, availableColors } = props;
+    const { emitter, availableColors, colorsLength } = props;
+    const [selectedColors, setSelectedColors] = useState<string[]>([]);
+
+    useEffect(() => {
+        setSelectedColors([]);
+    }, [availableColors, colorsLength]);
+
+    useEffect(() => {
+        const addSub = emitter.addListener(
+            Events.ADD_COLOR,
+            (hexCode: string) => {
+                setSelectedColors((prev) => {
+                    if (prev.includes(hexCode)) return prev;
+                    const next = prev.concat(hexCode);
+                    if (colorsLength && next.length >= colorsLength) {
+                        return [];
+                    }
+                    return next;
+                });
+            }
+        );
+        const undoSub = emitter.addListener(Events.UNDO_COLOR, () => {
+            setSelectedColors((prev) => prev.slice(0, -1));
+        });
+        const resetSub = emitter.addListener(Events.RESET_SETS, () => {
+            setSelectedColors([]);
+        });
+
+        return () => {
+            addSub.remove();
+            undoSub.remove();
+            resetSub.remove();
+        };
+    }, [emitter, colorsLength]);
     const hexCodes: string[] = Object.values(HexCodes).slice(
         0,
         availableColors
@@ -49,6 +83,7 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
                         <ColorList
                             colors={topRowColors}
                             onPress={onPress}
+                            disabledColors={selectedColors}
                             size={38}
                         />
                     </View>
@@ -57,6 +92,7 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
                             <ColorList
                                 colors={bottomRowColors}
                                 onPress={onPress}
+                                disabledColors={selectedColors}
                                 size={38}
                             />
                         </View>

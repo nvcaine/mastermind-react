@@ -53,7 +53,8 @@ const ColorButton: PropComponent<ColorButtonProps> = (
                     backgroundColor: color,
                     width: size,
                     height: size,
-                    borderRadius
+                    borderRadius,
+                    opacity: disabled ? 0.3 : 1
                 }
             ]}
         >
