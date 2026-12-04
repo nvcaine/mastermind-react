@@ -1,12 +1,12 @@
 export enum HexCodes {
-    RED = '#EF4444',
-    GREEN = '#10B981',
-    BLUE = '#3B82F6',
-    YELLOW = '#F59E0B',
-    BEIGE = '#F97316',
-    TEAL = '#14B8A6',
+    RED = '#AA0000',
+    GREEN = '#10E961',
+    BLUE = '#2B62B6',
+    YELLOW = '#E5BE0B',
+    BEIGE = '#E96306',
+    TEAL = '#14B8F6',
     PURPLE = '#8B5CF6',
-    BROWN = '#B45309',
+    BROWN = '#744307',
     WHITE = '#E2E8F0',
     BLACK = '#334155'
 }

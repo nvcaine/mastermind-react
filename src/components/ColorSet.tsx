@@ -61,7 +61,7 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
             <View style={styles.pegsContainer}>
                 <ColorList
                     colors={displayColors}
-                    disabled={true}
+                    disabled={false}
                     size={pegSize}
                 />
             </View>
