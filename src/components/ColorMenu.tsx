@@ -4,7 +4,8 @@ import {
     StyleSheet,
     TouchableOpacity,
     View,
-    Text
+    Text,
+    useWindowDimensions
 } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import ColorList from '@/components/ColorList';
@@ -36,7 +37,8 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
         availableColors
     );
     const onPress: ParamCallback<string> = getOnPressHandler(emitter);
-    const isSplit = hexCodes.length > 5;
+    const { width } = useWindowDimensions();
+    const isSplit = width < 640 && hexCodes.length > 5;
     const topRowCount = Math.ceil(hexCodes.length / 2);
     const topRowColors = isSplit ? hexCodes.slice(0, topRowCount) : hexCodes;
     const bottomRowColors = isSplit ? hexCodes.slice(topRowCount) : [];

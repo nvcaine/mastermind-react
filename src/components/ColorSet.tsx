@@ -1,5 +1,5 @@
 import { JSX } from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View, Text, useWindowDimensions } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import ColorList from '@/components/ColorList';
 import { SetData } from '@/constants/HexCodes';
@@ -23,7 +23,8 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
     props: EvaluatedSetProps
 ): JSX.Element => {
     const { set, hideLabels, attemptIndex, totalSlots } = props;
-    const pegSize = getPegSize(totalSlots);
+    const { width } = useWindowDimensions();
+    const pegSize = width < 640 ? getPegSize(totalSlots) : 42;
 
     // Build display colors padded with empty sockets if needed
     let displayColors = set?.colors ?? [];
