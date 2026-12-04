@@ -2,12 +2,9 @@ import { JSX } from 'react';
 import {
     NativeEventEmitter,
     StyleSheet,
-    TouchableOpacity,
     View,
-    Text,
     useWindowDimensions
 } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import ColorList from '@/components/ColorList';
 import { HexCodes } from '@/constants/HexCodes';
 import { ParamCallback, Events } from '@/constants/Events';
@@ -43,25 +40,9 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const topRowColors = isSplit ? hexCodes.slice(0, topRowCount) : hexCodes;
     const bottomRowColors = isSplit ? hexCodes.slice(topRowCount) : [];
 
-    const onUndo = (): void => {
-        emitter.emit(Events.UNDO_COLOR);
-    };
-
     return (
         <View style={styles.dockWrapper}>
             <View style={styles.dock}>
-                {/* Header hint */}
-                <View style={styles.dockHeader}>
-                    <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={onUndo}
-                        style={styles.undoButton}
-                    >
-                        <FontAwesome name="undo" size={13} color="#94A3B8" />
-                        <Text style={styles.undoText}>Undo</Text>
-                    </TouchableOpacity>
-                </View>
-
                 {/* Color swatches */}
                 <View style={styles.paletteContainer}>
                     <View style={styles.paletteRow}>
@@ -106,29 +87,6 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.3,
         shadowRadius: 6,
         elevation: 6
-    },
-    dockHeader: {
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        marginBottom: 8,
-        paddingHorizontal: 6
-    },
-    undoButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 5,
-        backgroundColor: 'rgba(255, 255, 255, 0.06)',
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-        borderWidth: 1,
-        borderRadius: 12,
-        paddingHorizontal: 10,
-        paddingVertical: 4
-    },
-    undoText: {
-        fontSize: 12,
-        color: '#CBD5E1',
-        fontWeight: '600'
     },
     paletteContainer: {
         alignItems: 'center',
