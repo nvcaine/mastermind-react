@@ -73,8 +73,7 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
                         onPress={onUndo}
                         style={styles.undoButton}
                     >
-                        <FontAwesome name="undo" size={13} color="#94A3B8" />
-                        <Text style={styles.undoText}>Undo</Text>
+                        <FontAwesome name="undo" size={14} color="#94A3B8" />
                     </TouchableOpacity>
                 ) : (
                     <View style={styles.clueBadgesRow}>
@@ -204,21 +203,14 @@ const styles = StyleSheet.create({
         fontWeight: 'bold'
     },
     undoButton: {
-        flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 5,
         backgroundColor: 'rgba(255, 255, 255, 0.06)',
         borderColor: 'rgba(255, 255, 255, 0.1)',
         borderWidth: 1,
         borderRadius: 12,
         paddingHorizontal: 10,
         paddingVertical: 6
-    },
-    undoText: {
-        fontSize: 12,
-        color: '#CBD5E1',
-        fontWeight: '600'
     },
     activePill: {
         visibility: 'hidden',
