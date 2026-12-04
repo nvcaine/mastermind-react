@@ -12,7 +12,7 @@ interface LevelHeadingProps {
 const LevelHeading: PropComponent<LevelHeadingProps> = (
     props: LevelHeadingProps
 ): JSX.Element => {
-    const { level, colorsLength } = props;
+    const { level } = props;
     const levelIndex = Math.max(0, level - 1);
     const tierInfo = getTierInfo(levelIndex);
 
@@ -26,17 +26,6 @@ const LevelHeading: PropComponent<LevelHeadingProps> = (
                         TIER {tierInfo.tierNumber} • LEVEL{' '}
                         {tierInfo.levelInTier}
                     </Text>
-                </View>
-
-                <View style={styles.chipsContainer}>
-                    <View style={styles.chipTier}>
-                        <Text style={styles.chipTierText}>
-                            Overall #{level}
-                        </Text>
-                    </View>
-                    <View style={styles.chip}>
-                        <Text style={styles.chipText}>{colorsLength} Pegs</Text>
-                    </View>
                 </View>
             </View>
 
@@ -91,37 +80,6 @@ const styles = StyleSheet.create({
         fontWeight: '800',
         color: '#FBBF24',
         letterSpacing: 0.8
-    },
-    chipsContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 8
-    },
-    chipTier: {
-        backgroundColor: 'rgba(56, 189, 248, 0.12)',
-        borderColor: 'rgba(56, 189, 248, 0.25)',
-        borderWidth: 1,
-        borderRadius: 12,
-        paddingHorizontal: 9,
-        paddingVertical: 5
-    },
-    chipTierText: {
-        fontSize: 11,
-        fontWeight: '700',
-        color: '#38BDF8'
-    },
-    chip: {
-        backgroundColor: 'rgba(255, 255, 255, 0.07)',
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-        borderWidth: 1,
-        borderRadius: 12,
-        paddingHorizontal: 10,
-        paddingVertical: 5
-    },
-    chipText: {
-        fontSize: 12,
-        fontWeight: '600',
-        color: '#94A3B8'
     },
     legendRow: {
         flexDirection: 'row',
