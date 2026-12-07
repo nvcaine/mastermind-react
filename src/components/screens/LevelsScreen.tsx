@@ -53,6 +53,7 @@ const renderer = (
             >
                 <View style={styles.cardsContainer}>
                     {tier.levels.map((lvl: GameLevel, localIndex: number) => {
+                        // TODO: extract this function to a callback
                         const overallIndex: number = startIndex + localIndex;
                         const diff: DifficultyLabel =
                             difficultyLabels[localIndex] ?? difficultyLabels[0];
@@ -65,6 +66,7 @@ const renderer = (
                             lastPassed
                         );
 
+                        // TODO: extract this component and its styles to a new file LevelItem.tsx
                         return (
                             <View
                                 key={overallIndex}

@@ -32,6 +32,15 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const { emitter, availableColors, colorsLength } = props;
     const [selectedColors, setSelectedColors] = useState<string[]>([]);
 
+    /**
+     * TODO: refactor these useEffect hooks following the examples in PlayScreen.tsx and SetList.tsx
+     * - extract the listener to a constant
+     * - add a type for the listener to the Events.ts file as shown in it
+     * - extract the effect to a constant and pass the listener using a closure
+     * - when calling addListener, set the type of the constant which contains the subscription
+     */
+
+    // TODO: explain to me why this hook is needed and if it's not, remove it
     useEffect(() => {
         setSelectedColors([]);
     }, [availableColors, colorsLength]);
@@ -82,6 +91,7 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const onPress: ParamCallback<string> = getOnPressHandler(emitter);
     const { width } = useWindowDimensions();
     const isSplit = width < 640 && hexCodes.length > 5;
+    // TODO: add types
     const topRowCount = Math.ceil(hexCodes.length / 2);
     const topRowColors = isSplit ? hexCodes.slice(0, topRowCount) : hexCodes;
     const bottomRowColors = isSplit ? hexCodes.slice(topRowCount) : [];

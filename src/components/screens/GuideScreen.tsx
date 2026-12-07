@@ -18,6 +18,7 @@ const GuideScreen: PropComponent<any> = (): JSX.Element => (
             style={styles.container}
             contentContainerStyle={styles.scrollContent}
         >
+            {/* TODO: extract the following three views to their own files along with their styles */}
             {/* How to Play Card */}
             <View style={styles.card}>
                 <View style={styles.cardHeader}>

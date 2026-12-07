@@ -73,6 +73,7 @@ const getWinSetup: WinSetup = (
 };
 
 const PlayScreen: PropComponent<any> = (): JSX.Element => {
+    // TODO: explain to me why the event emitter needs to be initialised using the useState hook
     const [eventEmitter] = useState<NativeEventEmitter>(
         () => new NativeEventEmitter()
     );
@@ -86,11 +87,13 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
         getRandomColors(currentLevel.colorsLength, currentLevel.availableColors)
     );
 
+    // TODO: check if this constant can be removed completely and just use `level` instead
     const currentLevelRef = useRef<number>(level);
     currentLevelRef.current = level;
 
     // Sync level when navigating into PlayScreen (e.g. user selected a replay level in Levels tab)
     useFocusEffect(
+        // TODO: extract the callback function to a constant with a clear name
         useCallback(() => {
             const active = getSelectedLevel(GameLevels.length);
             if (active !== currentLevelRef.current) {
@@ -126,6 +129,7 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
 
     // When win modal becomes visible, save the completed level in localStorage
     useEffect(() => {
+        // TODO: move this logic the getWinSetup function and remove this useEffect hook
         if (showModal) {
             setLastPassedLevel(level);
         }
