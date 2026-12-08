@@ -9,6 +9,7 @@ import {
 
 import ColorList from '@/components/ColorList';
 import { PropComponent, Props } from '@/components/PropComponent';
+import { TierTheme } from '@/constants/GameLevels';
 import {
     AddColorSetup,
     EventCallback,
@@ -26,6 +27,7 @@ interface ColorMenuProps extends Props {
     emitter: NativeEventEmitter;
     availableColors: number;
     colorsLength?: number;
+    theme?: TierTheme;
 }
 
 type PressHandler = (emitter: NativeEventEmitter) => ParamCallback<string>;
@@ -113,7 +115,7 @@ const getResetSetup: ResetSetup = (
 const ColorMenu: PropComponent<ColorMenuProps> = (
     props: ColorMenuProps
 ): JSX.Element => {
-    const { emitter, availableColors, colorsLength } = props;
+    const { emitter, availableColors, colorsLength, theme } = props;
     const [selectedColors, setSelectedColors] = useState<string[]>([]);
 
     const onSelectColor: ParamCallback<string> = getSelectColorHandler(
@@ -167,7 +169,9 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
 
     return (
         <View style={styles.dockWrapper}>
-            <View style={styles.dock}>
+            <View
+                style={[styles.dock, theme && { borderColor: theme.border }]}
+            >
                 {/* Color swatches */}
                 <View style={styles.paletteContainer}>
                     <View style={styles.paletteRow}>

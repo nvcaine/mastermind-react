@@ -25,13 +25,14 @@ import {
     FoundSetup,
     ResetSetup
 } from '@/constants/Events';
-import { GameLevel } from '@/constants/GameLevels';
+import { GameLevel, TierTheme } from '@/constants/GameLevels';
 import { evaluate, SetData } from '@/constants/HexCodes';
 
 interface SetListProps extends Props {
     currentLevel: GameLevel;
     emitter: NativeEventEmitter;
     solution: string[];
+    theme?: TierTheme;
 }
 
 const getAddColorHandler: OnAddColor = (
@@ -198,11 +199,19 @@ const SetList: PropComponent<SetListProps> = (
             >
                 {/* Empty state hint */}
                 {sets.length === 0 && (
-                    <View style={styles.welcomeBanner}>
+                    <View
+                        style={[
+                            styles.welcomeBanner,
+                            props.theme && {
+                                backgroundColor: props.theme.bg,
+                                borderColor: props.theme.border
+                            }
+                        ]}
+                    >
                         <FontAwesome
                             name="lightbulb-o"
                             size={16}
-                            color="#38BDF8"
+                            color={props.theme?.color ?? '#38BDF8'}
                         />
                         <Text style={styles.welcomeText}>
                             Guess the secret {currentLevel.colorsLength}-color

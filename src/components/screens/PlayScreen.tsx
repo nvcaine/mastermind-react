@@ -16,7 +16,13 @@ import {
     OnNextLevel,
     WinSetup
 } from '@/constants/Events';
-import { FIRST_LEVEL, GameLevel, GameLevels } from '@/constants/GameLevels';
+import {
+    FIRST_LEVEL,
+    GameLevel,
+    GameLevels,
+    getTierInfo,
+    TierTheme
+} from '@/constants/GameLevels';
 import { getRandomColors } from '@/constants/HexCodes';
 import {
     getSelectedLevel,
@@ -84,6 +90,7 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
         getSelectedLevel(GameLevels.length)
     );
     const currentLevel: GameLevel = GameLevels[level] ?? GameLevels[0];
+    const { theme }: { theme: TierTheme } = getTierInfo(level);
     const [solution, setSolution] = useState<string[]>(() =>
         getRandomColors(currentLevel.colorsLength, currentLevel.availableColors)
     );
@@ -146,11 +153,13 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
                     emitter={eventEmitter}
                     currentLevel={currentLevel}
                     solution={solution}
+                    theme={theme}
                 />
                 <ColorMenu
                     emitter={eventEmitter}
                     availableColors={currentLevel.availableColors}
                     colorsLength={currentLevel.colorsLength}
+                    theme={theme}
                 />
             </View>
         </SafeAreaView>
