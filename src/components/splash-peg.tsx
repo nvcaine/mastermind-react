@@ -9,6 +9,7 @@ import Animated, {
     withTiming
 } from 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
+
 import { HexCodes } from '@/constants/HexCodes';
 
 const PEG_SIZE: number = 120;

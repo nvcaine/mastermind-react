@@ -1,10 +1,11 @@
 import { JSX } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { PropComponent } from '@/components/PropComponent';
-import HowToPlayCard from '@/components/HowToPlayCard';
-import TipsStrategyCard from '@/components/TipsStrategyCard';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
 import AboutCard from '@/components/AboutCard';
+import HowToPlayCard from '@/components/HowToPlayCard';
+import { PropComponent } from '@/components/PropComponent';
+import TipsStrategyCard from '@/components/TipsStrategyCard';
 
 const GuideScreen: PropComponent<any> = (): JSX.Element => (
     <SafeAreaView style={styles.safeArea}>

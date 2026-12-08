@@ -1,5 +1,6 @@
 import { JSX, ReactNode } from 'react';
 import {
+    ColorSchemeName,
     Image,
     ImageSourcePropType,
     Pressable,
@@ -22,9 +23,9 @@ export function TabButton({
     icon,
     ...props
 }: TabButtonProps): JSX.Element {
-    const scheme = useColorScheme();
+    const scheme: ColorSchemeName = useColorScheme();
     const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
-    const tintColor = isFocused ? colors.text : colors.textSecondary;
+    const tintColor: string = isFocused ? colors.text : colors.textSecondary;
 
     return (
         <Pressable

@@ -1,4 +1,3 @@
-import { JSX, useEffect, useState } from 'react';
 import {
     EmitterSubscription,
     NativeEventEmitter,
@@ -6,6 +5,8 @@ import {
     View,
     useWindowDimensions
 } from 'react-native';
+import { JSX, useEffect, useState } from 'react';
+
 import ColorList from '@/components/ColorList';
 import { HexCodes } from '@/constants/HexCodes';
 import {
@@ -40,14 +41,13 @@ const getOnPressHandler: PressHandler = (
 const getSelectColorHandler: OnSelectColor = (
     selectedColors: string[],
     setSelectedColors: ParamCallback<string[]>,
-    colorsLength?: number
+    length?: number
 ): ParamCallback<string> => {
     return (hexCode: string): void => {
         if (selectedColors.includes(hexCode)) return;
         const next: string[] = selectedColors.concat(hexCode);
-        const updatedColors: string[] =
-            colorsLength && next.length >= colorsLength ? [] : next;
-        setSelectedColors(updatedColors);
+        const colors: string[] = length && next.length >= length ? [] : next;
+        setSelectedColors(colors);
     };
 };
 
@@ -161,7 +161,9 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const topRowColors: string[] = isSplit
         ? hexCodes.slice(0, topRowCount)
         : hexCodes;
-    const bottomRowColors: string[] = isSplit ? hexCodes.slice(topRowCount) : [];
+    const bottomRowColors: string[] = isSplit
+        ? hexCodes.slice(topRowCount)
+        : [];
 
     return (
         <View style={styles.dockWrapper}>

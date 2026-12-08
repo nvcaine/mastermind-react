@@ -1,6 +1,7 @@
 import { JSX } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+
 import { PropComponent } from '@/components/PropComponent';
 
 const AboutCard: PropComponent<any> = (): JSX.Element => (

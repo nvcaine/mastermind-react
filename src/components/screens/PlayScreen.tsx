@@ -1,7 +1,7 @@
-import { JSX, useEffect, useState, useCallback, useRef } from 'react';
-import { NativeEventEmitter, StatusBar, StyleSheet, View } from 'react-native';
+import { JSX, useEffect, useState, useCallback } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router/react-navigation';
+import { NativeEventEmitter, StatusBar, StyleSheet, View } from 'react-native';
 
 import SetList from '@/components/SetList';
 import WinModal from '@/components/WinModal';
@@ -65,13 +65,10 @@ const getWinSetup: WinSetup = (
     level: number
 ): EventCallback => {
     return (): EventCallback => {
-        const subscription = emitter.addListener(
-            Events.FOUND_SET,
-            (): void => {
-                setLastPassedLevel(level);
-                setShowModal(!showModal);
-            }
-        );
+        const subscription = emitter.addListener(Events.FOUND_SET, (): void => {
+            setLastPassedLevel(level);
+            setShowModal(!showModal);
+        });
 
         return () => subscription.remove();
     };
@@ -92,13 +89,17 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
     );
 
     const syncSelectedLevel = useCallback((): void => {
-        const active = getSelectedLevel(GameLevels.length);
+        const active: number = getSelectedLevel(GameLevels.length);
+
         if (active !== level) {
-            setLevel(active);
-            const lvlObj = GameLevels[active] ?? GameLevels[0];
-            setSolution(
-                getRandomColors(lvlObj.colorsLength, lvlObj.availableColors)
+            const activeLevel: GameLevel = GameLevels[active] ?? GameLevels[0];
+            const randomColors: string[] = getRandomColors(
+                activeLevel.colorsLength,
+                activeLevel.availableColors
             );
+
+            setLevel(active);
+            setSolution(randomColors);
             eventEmitter.emit(Events.RESET_SETS);
         }
     }, [eventEmitter, level]);

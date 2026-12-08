@@ -1,6 +1,7 @@
 import { JSX } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+
 import { PropComponent } from '@/components/PropComponent';
 
 const HowToPlayCard: PropComponent<any> = (): JSX.Element => (
@@ -11,8 +12,8 @@ const HowToPlayCard: PropComponent<any> = (): JSX.Element => (
         </View>
 
         <Text style={styles.bodyText}>
-            The computer creates a hidden sequence of colored pegs. Your goal
-            is to deduce the secret combination in as few attempts as possible.
+            The computer creates a hidden sequence of colored pegs. Your goal is
+            to deduce the secret combination in as few attempts as possible.
         </Text>
 
         <View style={styles.clueExplanation}>
@@ -32,8 +33,7 @@ const HowToPlayCard: PropComponent<any> = (): JSX.Element => (
                     <Text style={styles.clueOffsetText}>⟲ Color</Text>
                 </View>
                 <Text style={styles.clueDesc}>
-                    Correct color present in secret code, but in wrong
-                    position.
+                    Correct color present in secret code, but in wrong position.
                 </Text>
             </View>
         </View>

@@ -7,6 +7,7 @@ import Animated, {
     ReanimatedKeyframe
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+
 import SplashPeg from '@/components/splash-peg';
 
 const DURATION: number = 600;

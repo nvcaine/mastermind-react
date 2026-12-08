@@ -1,11 +1,12 @@
 import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
+
 import LevelSpecs from '@/components/LevelSpecs';
 import LevelState from '@/components/LevelState';
 import LevelSwatch from '@/components/LevelSwatch';
 import LevelButton from '@/components/LevelButton';
-import { PropComponent, Props } from '@/components/PropComponent';
 import { GameLevel } from '@/constants/GameLevels';
+import { PropComponent, Props } from '@/components/PropComponent';
 
 export interface DifficultyLabel {
     label: string;

@@ -1,6 +1,6 @@
 import { JSX } from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 import { PropComponent } from '@/components/PropComponent';
 

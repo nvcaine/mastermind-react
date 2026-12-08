@@ -1,8 +1,9 @@
 import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
+
 import ColorButton from '@/components/ColorButton';
-import { ParamCallback } from '@/constants/Events';
 import { PropComponent, Props } from '@/components/PropComponent';
+import { ParamCallback } from '@/constants/Events';
 
 interface ColorListProps extends Props {
     colors: string[];
