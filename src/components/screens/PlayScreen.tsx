@@ -20,8 +20,7 @@ import {
     FIRST_LEVEL,
     GameLevel,
     GameLevels,
-    getTierInfo,
-    TierTheme
+    getTierInfo
 } from '@/constants/GameLevels';
 import { getRandomColors } from '@/constants/HexCodes';
 import {
