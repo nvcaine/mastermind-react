@@ -1,5 +1,6 @@
 import { JSX } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
+
 import { PropComponent, Props } from '@/components/PropComponent';
 
 interface ColorButtonProps extends Props {

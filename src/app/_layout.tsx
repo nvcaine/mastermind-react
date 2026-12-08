@@ -1,10 +1,10 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { JSX } from 'react';
 import { useColorScheme } from 'react-native';
 
-import AppTabs from '@/components/app-tabs';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import { JSX } from 'react';
+import AppTabs from '@/components/app-tabs';
 
 SplashScreen.preventAutoHideAsync().then();
 

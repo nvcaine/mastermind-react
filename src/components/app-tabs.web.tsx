@@ -1,9 +1,9 @@
+import { Tabs, TabList, TabTrigger, TabSlot } from 'expo-router/ui';
 import { JSX } from 'react';
 import { StyleSheet } from 'react-native';
-import { Tabs, TabList, TabTrigger, TabSlot } from 'expo-router/ui';
 
-import { TabButton } from '@/components/tab-button';
 import { CustomTabList } from '@/components/custom-tab-list';
+import { TabButton } from '@/components/tab-button';
 
 export default function AppTabs(): JSX.Element {
     return (

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { GameTier } from '@/constants/GameLevels';

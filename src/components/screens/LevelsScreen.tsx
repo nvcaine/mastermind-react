@@ -1,28 +1,19 @@
-import { JSX, useState, useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import { useFocusEffect } from 'expo-router/react-navigation';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { JSX, useState, useCallback } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
+import LevelItem, { DifficultyLabel } from '@/components/LevelItem';
+import { PropComponent } from '@/components/PropComponent';
+import TierAccordion from '@/components/TierAccordion';
+import { GameTiers, GameTier, GameLevel } from '@/constants/GameLevels';
 import {
     getLastPassedLevel,
     isLevelPassed,
     isLevelUnlocked,
     setSelectedLevel
 } from '@/constants/storage';
-import LevelSpecs from '@/components/LevelSpecs';
-import LevelState from '@/components/LevelState';
-import LevelSwatch from '@/components/LevelSwatch';
-import LevelButton from '@/components/LevelButton';
-import TierAccordion from '@/components/TierAccordion';
-import { PropComponent } from '@/components/PropComponent';
-import { GameTiers, GameTier, GameLevel } from '@/constants/GameLevels';
-
-interface DifficultyLabel {
-    label: string;
-    color: string;
-    bg: string;
-}
 
 const difficultyLabels: DifficultyLabel[] = [
     { label: 'Beginner', color: '#10B981', bg: 'rgba(16, 185, 129, 0.15)' },
@@ -31,6 +22,32 @@ const difficultyLabels: DifficultyLabel[] = [
     { label: 'Expert', color: '#F95316', bg: 'rgba(249, 55, 22, 0.15)' },
     { label: 'Mastermind', color: '#A855F7', bg: 'rgba(168, 85, 247, 0.15)' }
 ];
+
+const levelRenderer = (
+    startIndex: number,
+    lastPassed: number,
+    handleSelectLevel: (level: number) => void
+) => {
+    return (lvl: GameLevel, localIndex: number): JSX.Element => {
+        const overallIndex: number = startIndex + localIndex;
+        const diff: DifficultyLabel =
+            difficultyLabels[localIndex] ?? difficultyLabels[0];
+        const passed: boolean = isLevelPassed(overallIndex, lastPassed);
+        const unlocked: boolean = isLevelUnlocked(overallIndex, lastPassed);
+
+        return (
+            <LevelItem
+                key={overallIndex}
+                level={lvl}
+                overallIndex={overallIndex}
+                diff={diff}
+                passed={passed}
+                unlocked={unlocked}
+                handleSelectLevel={handleSelectLevel}
+            />
+        );
+    };
+};
 
 const renderer = (
     lastPassed: number,
@@ -52,54 +69,9 @@ const renderer = (
                 badgeText={`${passedInTier}/5 Won`}
             >
                 <View style={styles.cardsContainer}>
-                    {tier.levels.map((lvl: GameLevel, localIndex: number) => {
-                        const overallIndex: number = startIndex + localIndex;
-                        const diff: DifficultyLabel =
-                            difficultyLabels[localIndex] ?? difficultyLabels[0];
-                        const passed: boolean = isLevelPassed(
-                            overallIndex,
-                            lastPassed
-                        );
-                        const unlocked: boolean = isLevelUnlocked(
-                            overallIndex,
-                            lastPassed
-                        );
-
-                        return (
-                            <View
-                                key={overallIndex}
-                                style={[
-                                    styles.levelCard,
-                                    !unlocked && styles.levelCardLocked
-                                ]}
-                            >
-                                <View style={styles.cardHeader}>
-                                    <LevelState
-                                        bg={diff.bg}
-                                        color={diff.color}
-                                        label={diff.label}
-                                        overallIndex={overallIndex}
-                                    />
-
-                                    <LevelButton
-                                        handleSelectLevel={handleSelectLevel}
-                                        overallIndex={overallIndex}
-                                        passed={passed}
-                                        unlocked={unlocked}
-                                    />
-                                </View>
-
-                                <LevelSpecs
-                                    colorsLength={lvl.colorsLength}
-                                    availableColors={lvl.availableColors}
-                                />
-
-                                <LevelSwatch
-                                    availableColors={lvl.availableColors}
-                                />
-                            </View>
-                        );
-                    })}
+                    {tier.levels.map(
+                        levelRenderer(startIndex, lastPassed, handleSelectLevel)
+                    )}
                 </View>
             </TierAccordion>
         );
@@ -181,23 +153,6 @@ const styles = StyleSheet.create({
     cardsContainer: {
         gap: 12,
         paddingTop: 4
-    },
-    levelCard: {
-        backgroundColor: 'rgba(15, 23, 42, 0.7)',
-        borderColor: 'rgba(255, 255, 255, 0.08)',
-        borderWidth: 1,
-        borderRadius: 14,
-        padding: 14
-    },
-    levelCardLocked: {
-        opacity: 0.55,
-        backgroundColor: 'rgba(15, 23, 42, 0.4)'
-    },
-    cardHeader: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 10
     }
 });
 

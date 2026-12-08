@@ -1,15 +1,13 @@
-import { JSX, useEffect, useState, useCallback, useRef } from 'react';
+import { useFocusEffect } from 'expo-router/react-navigation';
+import { JSX, useEffect, useState, useCallback } from 'react';
 import { NativeEventEmitter, StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from 'expo-router/react-navigation';
 
-import SetList from '@/components/SetList';
-import WinModal from '@/components/WinModal';
 import ColorMenu from '@/components/ColorMenu';
 import LevelHeading from '@/components/LevelHeading';
-import { getRandomColors } from '@/constants/HexCodes';
 import { PropComponent } from '@/components/PropComponent';
-import { FIRST_LEVEL, GameLevel, GameLevels } from '@/constants/GameLevels';
+import SetList from '@/components/SetList';
+import WinModal from '@/components/WinModal';
 import {
     ParamCallback,
     EventCallback,
@@ -18,6 +16,8 @@ import {
     OnNextLevel,
     WinSetup
 } from '@/constants/Events';
+import { FIRST_LEVEL, GameLevel, GameLevels } from '@/constants/GameLevels';
+import { getRandomColors } from '@/constants/HexCodes';
 import {
     getSelectedLevel,
     setSelectedLevel,
@@ -61,12 +61,14 @@ const getNextLevelHandler: OnNextLevel = (
 const getWinSetup: WinSetup = (
     emitter: NativeEventEmitter,
     showModal: boolean,
-    setShowModal: ParamCallback<boolean>
+    setShowModal: ParamCallback<boolean>,
+    level: number
 ): EventCallback => {
     return (): EventCallback => {
-        const subscription = emitter.addListener(Events.FOUND_SET, (): void =>
-            setShowModal(!showModal)
-        );
+        const subscription = emitter.addListener(Events.FOUND_SET, (): void => {
+            setLastPassedLevel(level);
+            setShowModal(!showModal);
+        });
 
         return () => subscription.remove();
     };
@@ -86,23 +88,24 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
         getRandomColors(currentLevel.colorsLength, currentLevel.availableColors)
     );
 
-    const currentLevelRef = useRef<number>(level);
-    currentLevelRef.current = level;
+    const syncSelectedLevel = useCallback((): void => {
+        const active: number = getSelectedLevel(GameLevels.length);
+
+        if (active !== level) {
+            const activeLevel: GameLevel = GameLevels[active] ?? GameLevels[0];
+            const randomColors: string[] = getRandomColors(
+                activeLevel.colorsLength,
+                activeLevel.availableColors
+            );
+
+            setLevel(active);
+            setSolution(randomColors);
+            eventEmitter.emit(Events.RESET_SETS);
+        }
+    }, [eventEmitter, level]);
 
     // Sync level when navigating into PlayScreen (e.g. user selected a replay level in Levels tab)
-    useFocusEffect(
-        useCallback(() => {
-            const active = getSelectedLevel(GameLevels.length);
-            if (active !== currentLevelRef.current) {
-                setLevel(active);
-                const lvlObj = GameLevels[active] ?? GameLevels[0];
-                setSolution(
-                    getRandomColors(lvlObj.colorsLength, lvlObj.availableColors)
-                );
-                eventEmitter.emit(Events.RESET_SETS);
-            }
-        }, [eventEmitter])
-    );
+    useFocusEffect(syncSelectedLevel);
 
     const closeHandler: ParamCallback<number> = getCloseHandler(
         eventEmitter,
@@ -119,17 +122,11 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
     const winEffect: EventCallback = getWinSetup(
         eventEmitter,
         showModal,
-        setShowModal
+        setShowModal,
+        level
     );
 
-    useEffect(winEffect, [showModal]);
-
-    // When win modal becomes visible, save the completed level in localStorage
-    useEffect(() => {
-        if (showModal) {
-            setLastPassedLevel(level);
-        }
-    }, [showModal, level]);
+    useEffect(winEffect, [showModal, level]);
 
     return (
         <SafeAreaView style={styles.safeArea}>

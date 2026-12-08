@@ -1,15 +1,17 @@
+import { TabTriggerSlotProps } from 'expo-router/ui';
 import { JSX, ReactNode } from 'react';
 import {
+    ColorSchemeName,
     Image,
     ImageSourcePropType,
     Pressable,
     StyleSheet,
     useColorScheme
 } from 'react-native';
-import { Colors, Spacing } from '@/constants/theme';
-import { ThemedView } from '@/components/themed-view';
+
 import { ThemedText } from '@/components/themed-text';
-import { TabTriggerSlotProps } from 'expo-router/ui';
+import { ThemedView } from '@/components/themed-view';
+import { Colors, Spacing } from '@/constants/theme';
 
 interface TabButtonProps extends TabTriggerSlotProps {
     children?: ReactNode;
@@ -22,9 +24,9 @@ export function TabButton({
     icon,
     ...props
 }: TabButtonProps): JSX.Element {
-    const scheme = useColorScheme();
+    const scheme: ColorSchemeName = useColorScheme();
     const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
-    const tintColor = isFocused ? colors.text : colors.textSecondary;
+    const tintColor: string = isFocused ? colors.text : colors.textSecondary;
 
     return (
         <Pressable

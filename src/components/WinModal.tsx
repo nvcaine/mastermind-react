@@ -1,8 +1,9 @@
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { JSX } from 'react';
 import { Modal, Pressable, StyleSheet, View, Text } from 'react-native';
-import { EventCallback } from '@/constants/Events';
+
 import { PropComponent, Props } from '@/components/PropComponent';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { EventCallback } from '@/constants/Events';
 
 interface WinModalProps extends Props {
     visible: boolean;
