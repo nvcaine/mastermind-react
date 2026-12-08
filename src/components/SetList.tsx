@@ -230,25 +230,33 @@ const SetList: PropComponent<SetListProps> = (
                 )}
 
                 {/* Previous attempts */}
-                {sets.map((set: SetData, index: number) => (
+                <View
+                    style={{
+                        marginHorizontal: 16
+                    }}
+                >
+                    {sets.map((set: SetData, index: number) => (
+                        <ColorSet
+                            set={set}
+                            key={index}
+                            attemptIndex={index}
+                            totalSlots={currentLevel.colorsLength}
+                            theme={props.theme}
+                        />
+                    ))}
+
+                    <PlaceholderSet colorLength={currentLevel.colorsLength} />
+
+                    {/* Active guess row */}
                     <ColorSet
-                        set={set}
-                        key={index}
-                        attemptIndex={index}
+                        set={currentSet}
+                        hideLabels={true}
+                        attemptIndex={sets.length}
                         totalSlots={currentLevel.colorsLength}
+                        onUndo={() => emitter.emit(Events.UNDO_COLOR)}
+                        theme={props.theme}
                     />
-                ))}
-
-                <PlaceholderSet colorLength={currentLevel.colorsLength} />
-
-                {/* Active guess row */}
-                <ColorSet
-                    set={currentSet}
-                    hideLabels={true}
-                    attemptIndex={sets.length}
-                    totalSlots={currentLevel.colorsLength}
-                    onUndo={() => emitter.emit(Events.UNDO_COLOR)}
-                />
+                </View>
             </ScrollView>
         </View>
     );

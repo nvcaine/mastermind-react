@@ -1,9 +1,16 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { JSX } from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, useWindowDimensions } from 'react-native';
+import {
+    StyleSheet,
+    View,
+    Text,
+    TouchableOpacity,
+    useWindowDimensions
+} from 'react-native';
 
 import ColorList from '@/components/ColorList';
 import { PropComponent, Props } from '@/components/PropComponent';
+import { TierTheme } from '@/constants/GameLevels';
 import { SetData } from '@/constants/HexCodes';
 
 interface EvaluatedSetProps extends Props {
@@ -12,6 +19,7 @@ interface EvaluatedSetProps extends Props {
     attemptIndex?: number;
     totalSlots?: number;
     onUndo?: () => void;
+    theme?: TierTheme;
 }
 
 const getPegSize = (totalSlots?: number): number => {
@@ -24,7 +32,7 @@ const getPegSize = (totalSlots?: number): number => {
 const ColorSet: PropComponent<EvaluatedSetProps> = (
     props: EvaluatedSetProps
 ): JSX.Element => {
-    const { set, hideLabels, attemptIndex, totalSlots, onUndo } = props;
+    const { set, hideLabels, attemptIndex, totalSlots, onUndo, theme } = props;
     const { width } = useWindowDimensions();
     const pegSize = width < 640 ? getPegSize(totalSlots) : 42;
     const hasSelectedColors = (set?.colors?.length ?? 0) > 0;
@@ -42,7 +50,11 @@ const ColorSet: PropComponent<EvaluatedSetProps> = (
         <View
             style={[
                 styles.card,
-                hideLabels ? styles.activeCard : styles.completedCard
+                hideLabels ? styles.activeCard : styles.completedCard,
+                {
+                    backgroundColor: theme?.bg,
+                    borderColor: theme?.border
+                }
             ]}
         >
             {/* Left: Attempt Number */}
@@ -138,7 +150,7 @@ const styles = StyleSheet.create({
     activeCard: {
         backgroundColor: '#1E293B',
         borderColor: 'rgba(59, 130, 246, 0.4)',
-        borderWidth: 1.5,
+        borderWidth: 2,
         shadowColor: '#3B82F6',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.25,
@@ -174,7 +186,7 @@ const styles = StyleSheet.create({
     clueBadgesRow: {
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 6
+        gap: 3
     },
     clueBadgeExact: {
         flexDirection: 'row',
@@ -183,7 +195,7 @@ const styles = StyleSheet.create({
         borderColor: 'rgba(16, 185, 129, 0.3)',
         borderWidth: 1,
         paddingHorizontal: 6,
-        paddingVertical: 3,
+        paddingVertical: 2,
         borderRadius: 10,
         gap: 4
     },
@@ -199,7 +211,7 @@ const styles = StyleSheet.create({
         borderColor: 'rgba(245, 158, 11, 0.3)',
         borderWidth: 1,
         paddingHorizontal: 6,
-        paddingVertical: 3,
+        paddingVertical: 2,
         borderRadius: 10,
         gap: 4
     },
@@ -214,7 +226,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(255, 255, 255, 0.06)',
         borderColor: 'rgba(255, 255, 255, 0.1)',
         borderWidth: 1,
-        borderRadius: 12,
+        borderRadius: 10,
         paddingHorizontal: 10,
         paddingVertical: 6
     },

@@ -90,7 +90,7 @@ const PlayScreen: PropComponent<any> = (): JSX.Element => {
         getSelectedLevel(GameLevels.length)
     );
     const currentLevel: GameLevel = GameLevels[level] ?? GameLevels[0];
-    const { theme }: { theme: TierTheme } = getTierInfo(level);
+    const { theme } = getTierInfo(level);
     const [solution, setSolution] = useState<string[]>(() =>
         getRandomColors(currentLevel.colorsLength, currentLevel.availableColors)
     );
