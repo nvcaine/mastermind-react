@@ -7,10 +7,17 @@ export interface GameLevel {
     levelInTier?: number;
 }
 
+export interface TierTheme {
+    color: string;
+    bg: string;
+    border: string;
+}
+
 export interface GameTier {
     tierNumber: number;
     title: string;
     colorsLength: number;
+    theme: TierTheme;
     levels: GameLevel[];
 }
 
@@ -19,6 +26,11 @@ export const GameTiers: GameTier[] = [
         tierNumber: 1,
         title: 'Tier 1 • Novice',
         colorsLength: 3,
+        theme: {
+            color: '#10B981',
+            bg: 'rgba(16, 185, 129, 0.12)',
+            border: 'rgba(16, 185, 129, 0.3)'
+        },
         levels: [
             {
                 availableColors: 3,
@@ -56,6 +68,11 @@ export const GameTiers: GameTier[] = [
         tierNumber: 2,
         title: 'Tier 2 • Apprentice',
         colorsLength: 4,
+        theme: {
+            color: '#38BDF8',
+            bg: 'rgba(56, 189, 248, 0.12)',
+            border: 'rgba(56, 189, 248, 0.3)'
+        },
         levels: [
             {
                 availableColors: 4,
@@ -93,6 +110,11 @@ export const GameTiers: GameTier[] = [
         tierNumber: 3,
         title: 'Tier 3 • Expert',
         colorsLength: 5,
+        theme: {
+            color: '#F59E0B',
+            bg: 'rgba(245, 158, 11, 0.12)',
+            border: 'rgba(245, 158, 11, 0.3)'
+        },
         levels: [
             {
                 availableColors: 5,
@@ -130,6 +152,11 @@ export const GameTiers: GameTier[] = [
         tierNumber: 4,
         title: 'Tier 4 • Master',
         colorsLength: 6,
+        theme: {
+            color: '#EF4444',
+            bg: 'rgba(239, 68, 68, 0.12)',
+            border: 'rgba(239, 68, 68, 0.3)'
+        },
         levels: [
             {
                 availableColors: 6,
@@ -173,6 +200,7 @@ export function getTierInfo(levelIndex: number): {
     tierTitle: string;
     levelInTier: number;
     colorsLength: number;
+    theme: TierTheme;
 } {
     const safeIndex = Math.max(0, Math.min(levelIndex, GameLevels.length - 1));
     const tierIndex = Math.floor(safeIndex / 5);
@@ -183,6 +211,7 @@ export function getTierInfo(levelIndex: number): {
         tierNumber: tier.tierNumber,
         tierTitle: tier.title,
         levelInTier,
-        colorsLength: tier.colorsLength
+        colorsLength: tier.colorsLength,
+        theme: tier.theme
     };
 }

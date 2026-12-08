@@ -25,13 +25,14 @@ import {
     FoundSetup,
     ResetSetup
 } from '@/constants/Events';
-import { GameLevel } from '@/constants/GameLevels';
+import { GameLevel, TierTheme } from '@/constants/GameLevels';
 import { evaluate, SetData } from '@/constants/HexCodes';
 
 interface SetListProps extends Props {
     currentLevel: GameLevel;
     emitter: NativeEventEmitter;
     solution: string[];
+    theme?: TierTheme;
 }
 
 const getAddColorHandler: OnAddColor = (
@@ -189,7 +190,16 @@ const SetList: PropComponent<SetListProps> = (
     useEffect(resetSetup, []);
 
     return (
-        <View style={styles.container}>
+        <View
+            style={[
+                styles.container,
+                props.theme && {
+                    backgroundColor: props.theme.bg,
+                    borderColor: props.theme.border,
+                    borderWidth: 1
+                }
+            ]}
+        >
             <ScrollView
                 style={styles.scrollView}
                 contentContainerStyle={styles.scrollContent}
@@ -198,11 +208,19 @@ const SetList: PropComponent<SetListProps> = (
             >
                 {/* Empty state hint */}
                 {sets.length === 0 && (
-                    <View style={styles.welcomeBanner}>
+                    <View
+                        style={[
+                            styles.welcomeBanner,
+                            props.theme && {
+                                backgroundColor: props.theme.bg,
+                                borderColor: props.theme.border
+                            }
+                        ]}
+                    >
                         <FontAwesome
                             name="lightbulb-o"
                             size={16}
-                            color="#38BDF8"
+                            color={props.theme?.color ?? '#38BDF8'}
                         />
                         <Text style={styles.welcomeText}>
                             Guess the secret {currentLevel.colorsLength}-color
@@ -212,25 +230,33 @@ const SetList: PropComponent<SetListProps> = (
                 )}
 
                 {/* Previous attempts */}
-                {sets.map((set: SetData, index: number) => (
+                <View
+                    style={{
+                        marginHorizontal: 16
+                    }}
+                >
+                    {sets.map((set: SetData, index: number) => (
+                        <ColorSet
+                            set={set}
+                            key={index}
+                            attemptIndex={index}
+                            totalSlots={currentLevel.colorsLength}
+                            theme={props.theme}
+                        />
+                    ))}
+
+                    <PlaceholderSet colorLength={currentLevel.colorsLength} />
+
+                    {/* Active guess row */}
                     <ColorSet
-                        set={set}
-                        key={index}
-                        attemptIndex={index}
+                        set={currentSet}
+                        hideLabels={true}
+                        attemptIndex={sets.length}
                         totalSlots={currentLevel.colorsLength}
+                        onUndo={() => emitter.emit(Events.UNDO_COLOR)}
+                        theme={props.theme}
                     />
-                ))}
-
-                <PlaceholderSet colorLength={currentLevel.colorsLength} />
-
-                {/* Active guess row */}
-                <ColorSet
-                    set={currentSet}
-                    hideLabels={true}
-                    attemptIndex={sets.length}
-                    totalSlots={currentLevel.colorsLength}
-                    onUndo={() => emitter.emit(Events.UNDO_COLOR)}
-                />
+                </View>
             </ScrollView>
         </View>
     );

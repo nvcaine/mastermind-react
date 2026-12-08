@@ -31,8 +31,20 @@ export const TierAccordion: React.FC<TierAccordionProps> = ({
                 style={styles.headerButton}
             >
                 <View style={styles.headerLeft}>
-                    <View style={styles.iconBadge}>
-                        <FontAwesome name="cubes" size={14} color="#38BDF8" />
+                    <View
+                        style={[
+                            styles.iconBadge,
+                            {
+                                backgroundColor: tier.theme.bg,
+                                borderColor: tier.theme.border
+                            }
+                        ]}
+                    >
+                        <FontAwesome
+                            name="cubes"
+                            size={14}
+                            color={tier.theme.color}
+                        />
                     </View>
                     <View>
                         <Text style={styles.tierTitle}>{tier.title}</Text>
@@ -41,8 +53,23 @@ export const TierAccordion: React.FC<TierAccordionProps> = ({
 
                 <View style={styles.headerRight}>
                     {badgeText ? (
-                        <View style={styles.badge}>
-                            <Text style={styles.badgeLabel}>{badgeText}</Text>
+                        <View
+                            style={[
+                                styles.badge,
+                                {
+                                    backgroundColor: tier.theme.bg,
+                                    borderColor: tier.theme.border
+                                }
+                            ]}
+                        >
+                            <Text
+                                style={[
+                                    styles.badgeLabel,
+                                    { color: tier.theme.color }
+                                ]}
+                            >
+                                {badgeText}
+                            </Text>
                         </View>
                     ) : null}
                     <FontAwesome

@@ -2,7 +2,6 @@ import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import LevelButton from '@/components/LevelButton';
-import LevelSpecs from '@/components/LevelSpecs';
 import LevelState from '@/components/LevelState';
 import LevelSwatch from '@/components/LevelSwatch';
 import { PropComponent, Props } from '@/components/PropComponent';
@@ -57,11 +56,6 @@ const LevelItem: PropComponent<LevelItemProps> = (
                     unlocked={unlocked}
                 />
             </View>
-
-            <LevelSpecs
-                colorsLength={level.colorsLength}
-                availableColors={level.availableColors}
-            />
 
             <LevelSwatch availableColors={level.availableColors} />
         </View>
