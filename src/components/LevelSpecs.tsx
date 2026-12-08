@@ -15,13 +15,11 @@ const LevelSpecs: PropComponent<LevelSpecsProps> = (
     <View style={styles.specsRow}>
         <View style={styles.specItem}>
             <FontAwesome name="circle" size={12} color="#38BDF8" />
-            <Text style={styles.specText}>{props.colorsLength} Code Pegs</Text>
+            <Text style={styles.specText}>{props.colorsLength}</Text>
         </View>
         <View style={styles.specItem}>
             <FontAwesome name="th" size={12} color="#A855F7" />
-            <Text style={styles.specText}>
-                {props.availableColors} Color Pool
-            </Text>
+            <Text style={styles.specText}>{props.availableColors} Colors</Text>
         </View>
     </View>
 );
