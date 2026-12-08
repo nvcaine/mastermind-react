@@ -16,16 +16,40 @@ const LevelHeading: PropComponent<LevelHeadingProps> = (
     const { level } = props;
     const levelIndex = Math.max(0, level - 1);
     const tierInfo = getTierInfo(levelIndex);
+    const tierLabel = tierInfo.tierTitle.split(' • ')[1];
 
     return (
-        <View style={styles.container}>
+        <View
+            style={[
+                styles.container,
+                { borderBottomColor: tierInfo.theme.border }
+            ]}
+        >
             {/* Top row: Level Badge & Difficulty */}
             <View style={styles.topRow}>
-                <View style={styles.levelBadge}>
-                    <FontAwesome name="trophy" size={13} color="#F59E0B" />
-                    <Text style={styles.levelTitle}>
+                <View
+                    style={[
+                        styles.levelBadge,
+                        {
+                            backgroundColor: tierInfo.theme.bg,
+                            borderColor: tierInfo.theme.border
+                        }
+                    ]}
+                >
+                    <FontAwesome
+                        name="trophy"
+                        size={13}
+                        color={tierInfo.theme.color}
+                    />
+                    <Text
+                        style={[
+                            styles.levelTitle,
+                            { color: tierInfo.theme.color }
+                        ]}
+                    >
                         TIER {tierInfo.tierNumber} • LEVEL{' '}
                         {tierInfo.levelInTier}
+                        {tierLabel ? ` • ${tierLabel.toUpperCase()}` : ''}
                     </Text>
                 </View>
             </View>
