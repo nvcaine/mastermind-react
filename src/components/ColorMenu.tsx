@@ -38,26 +38,25 @@ const getOnPressHandler: PressHandler = (
 };
 
 const getSelectColorHandler: OnSelectColor = (
-    setSelectedColors,
+    selectedColors: string[],
+    setSelectedColors: ParamCallback<string[]>,
     colorsLength?: number
 ): ParamCallback<string> => {
     return (hexCode: string): void => {
-        setSelectedColors((prev: string[]) => {
-            if (prev.includes(hexCode)) return prev;
-            const next: string[] = prev.concat(hexCode);
-            if (colorsLength && next.length >= colorsLength) {
-                return [];
-            }
-            return next;
-        });
+        if (selectedColors.includes(hexCode)) return;
+        const next: string[] = selectedColors.concat(hexCode);
+        setSelectedColors(
+            colorsLength && next.length >= colorsLength ? [] : next
+        );
     };
 };
 
 const getUndoSelectedColorHandler: OnUndoSelectedColor = (
-    setSelectedColors
+    selectedColors: string[],
+    setSelectedColors: ParamCallback<string[]>
 ): EventCallback => {
     return (): void => {
-        setSelectedColors((prev: string[]) => prev.slice(0, -1));
+        setSelectedColors(selectedColors.slice(0, -1));
     };
 };
 
@@ -118,11 +117,14 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const [selectedColors, setSelectedColors] = useState<string[]>([]);
 
     const onSelectColor: ParamCallback<string> = getSelectColorHandler(
+        selectedColors,
         setSelectedColors,
         colorsLength
     );
-    const onUndoSelectedColor: EventCallback =
-        getUndoSelectedColorHandler(setSelectedColors);
+    const onUndoSelectedColor: EventCallback = getUndoSelectedColorHandler(
+        selectedColors,
+        setSelectedColors
+    );
     const onResetSelectedColors: EventCallback =
         getResetSelectedColorsHandler(setSelectedColors);
 
@@ -143,9 +145,9 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
         setSelectedColors([]);
     }, [availableColors, colorsLength]);
 
-    useEffect(addColorEffect, [emitter, colorsLength]);
+    useEffect(addColorEffect, [emitter, selectedColors, colorsLength]);
 
-    useEffect(undoColorEffect, [emitter]);
+    useEffect(undoColorEffect, [emitter, selectedColors]);
 
     useEffect(resetEffect, [emitter]);
     const hexCodes: string[] = Object.values(HexCodes).slice(
