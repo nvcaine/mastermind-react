@@ -1,9 +1,9 @@
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { JSX } from 'react';
 import { StyleSheet, View, Text } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 
-import { getTierInfo } from '@/constants/GameLevels';
 import { PropComponent } from '@/components/PropComponent';
+import { getTierInfo } from '@/constants/GameLevels';
 
 interface LevelHeadingProps {
     level: number;

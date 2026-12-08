@@ -1,3 +1,4 @@
+import { JSX, useEffect, useState } from 'react';
 import {
     EmitterSubscription,
     NativeEventEmitter,
@@ -5,10 +6,9 @@ import {
     View,
     useWindowDimensions
 } from 'react-native';
-import { JSX, useEffect, useState } from 'react';
 
 import ColorList from '@/components/ColorList';
-import { HexCodes } from '@/constants/HexCodes';
+import { PropComponent, Props } from '@/components/PropComponent';
 import {
     AddColorSetup,
     EventCallback,
@@ -20,7 +20,7 @@ import {
     ResetSetup,
     UndoColorSetup
 } from '@/constants/Events';
-import { PropComponent, Props } from '@/components/PropComponent';
+import { HexCodes } from '@/constants/HexCodes';
 
 interface ColorMenuProps extends Props {
     emitter: NativeEventEmitter;

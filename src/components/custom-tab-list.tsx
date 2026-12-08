@@ -1,5 +1,5 @@
-import { JSX } from 'react';
 import { TabListProps } from 'expo-router/ui';
+import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedView } from '@/components/themed-view';

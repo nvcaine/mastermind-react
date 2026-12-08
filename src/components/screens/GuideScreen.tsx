@@ -1,6 +1,6 @@
 import { JSX } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import AboutCard from '@/components/AboutCard';
 import HowToPlayCard from '@/components/HowToPlayCard';

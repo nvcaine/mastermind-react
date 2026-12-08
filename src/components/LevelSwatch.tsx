@@ -1,8 +1,8 @@
 import { JSX } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { HexCodes } from '@/constants/HexCodes';
 import { PropComponent } from '@/components/PropComponent';
+import { HexCodes } from '@/constants/HexCodes';
 
 interface ColorSwatchProps {
     availableColors: number;

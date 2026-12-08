@@ -1,19 +1,19 @@
 import { useRouter } from 'expo-router';
-import { JSX, useState, useCallback } from 'react';
 import { useFocusEffect } from 'expo-router/react-navigation';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { JSX, useState, useCallback } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
+import LevelItem, { DifficultyLabel } from '@/components/LevelItem';
+import { PropComponent } from '@/components/PropComponent';
+import TierAccordion from '@/components/TierAccordion';
+import { GameTiers, GameTier, GameLevel } from '@/constants/GameLevels';
 import {
     getLastPassedLevel,
     isLevelPassed,
     isLevelUnlocked,
     setSelectedLevel
 } from '@/constants/storage';
-import LevelItem, { DifficultyLabel } from '@/components/LevelItem';
-import TierAccordion from '@/components/TierAccordion';
-import { PropComponent } from '@/components/PropComponent';
-import { GameTiers, GameTier, GameLevel } from '@/constants/GameLevels';
 
 const difficultyLabels: DifficultyLabel[] = [
     { label: 'Beginner', color: '#10B981', bg: 'rgba(16, 185, 129, 0.15)' },

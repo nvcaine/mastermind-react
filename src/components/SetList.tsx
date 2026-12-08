@@ -1,3 +1,5 @@
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { JSX, RefObject, useEffect, useRef, useState } from 'react';
 import {
     EmitterSubscription,
     NativeEventEmitter,
@@ -6,9 +8,10 @@ import {
     View,
     Text
 } from 'react-native';
-import { JSX, RefObject, useEffect, useRef, useState } from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 
+import ColorSet from '@/components/ColorSet';
+import PlaceholderSet from '@/components/PlaceholderSet';
+import { PropComponent, Props } from '@/components/PropComponent';
 import {
     ParamCallback,
     EventCallback,
@@ -22,11 +25,8 @@ import {
     FoundSetup,
     ResetSetup
 } from '@/constants/Events';
-import ColorSet from '@/components/ColorSet';
 import { GameLevel } from '@/constants/GameLevels';
 import { evaluate, SetData } from '@/constants/HexCodes';
-import PlaceholderSet from '@/components/PlaceholderSet';
-import { PropComponent, Props } from '@/components/PropComponent';
 
 interface SetListProps extends Props {
     currentLevel: GameLevel;

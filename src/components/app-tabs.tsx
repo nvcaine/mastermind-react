@@ -1,5 +1,5 @@
-import { JSX } from 'react';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { JSX } from 'react';
 import { ColorSchemeName, useColorScheme } from 'react-native';
 
 import { Colors } from '@/constants/theme';

@@ -1,5 +1,6 @@
 import { RefObject } from 'react';
 import { NativeEventEmitter, ScrollView } from 'react-native';
+
 import { SetData } from '@/constants/HexCodes';
 
 export enum Events {

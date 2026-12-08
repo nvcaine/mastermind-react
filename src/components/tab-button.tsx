@@ -1,3 +1,4 @@
+import { TabTriggerSlotProps } from 'expo-router/ui';
 import { JSX, ReactNode } from 'react';
 import {
     ColorSchemeName,
@@ -7,10 +8,10 @@ import {
     StyleSheet,
     useColorScheme
 } from 'react-native';
-import { Colors, Spacing } from '@/constants/theme';
-import { ThemedView } from '@/components/themed-view';
+
 import { ThemedText } from '@/components/themed-text';
-import { TabTriggerSlotProps } from 'expo-router/ui';
+import { ThemedView } from '@/components/themed-view';
+import { Colors, Spacing } from '@/constants/theme';
 
 interface TabButtonProps extends TabTriggerSlotProps {
     children?: ReactNode;

@@ -1,10 +1,10 @@
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { JSX } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, useWindowDimensions } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 
-import { SetData } from '@/constants/HexCodes';
 import ColorList from '@/components/ColorList';
 import { PropComponent, Props } from '@/components/PropComponent';
+import { SetData } from '@/constants/HexCodes';
 
 interface EvaluatedSetProps extends Props {
     set: SetData;

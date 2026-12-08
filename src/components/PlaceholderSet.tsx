@@ -2,8 +2,8 @@ import { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import ColorSet from '@/components/ColorSet';
-import { SetData } from '@/constants/HexCodes';
 import { PropComponent, Props } from '@/components/PropComponent';
+import { SetData } from '@/constants/HexCodes';
 
 export interface PlaceholderSetProps extends Props {
     colorLength: number;

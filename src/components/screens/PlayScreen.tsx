@@ -1,15 +1,13 @@
-import { JSX, useEffect, useState, useCallback } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router/react-navigation';
+import { JSX, useEffect, useState, useCallback } from 'react';
 import { NativeEventEmitter, StatusBar, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import SetList from '@/components/SetList';
-import WinModal from '@/components/WinModal';
 import ColorMenu from '@/components/ColorMenu';
 import LevelHeading from '@/components/LevelHeading';
-import { getRandomColors } from '@/constants/HexCodes';
 import { PropComponent } from '@/components/PropComponent';
-import { FIRST_LEVEL, GameLevel, GameLevels } from '@/constants/GameLevels';
+import SetList from '@/components/SetList';
+import WinModal from '@/components/WinModal';
 import {
     ParamCallback,
     EventCallback,
@@ -18,6 +16,8 @@ import {
     OnNextLevel,
     WinSetup
 } from '@/constants/Events';
+import { FIRST_LEVEL, GameLevel, GameLevels } from '@/constants/GameLevels';
+import { getRandomColors } from '@/constants/HexCodes';
 import {
     getSelectedLevel,
     setSelectedLevel,
