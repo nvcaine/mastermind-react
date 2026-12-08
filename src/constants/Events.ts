@@ -1,4 +1,4 @@
-import { RefObject } from 'react';
+import { Dispatch, RefObject, SetStateAction } from 'react';
 import { NativeEventEmitter, ScrollView } from 'react-native';
 import { SetData } from '@/constants/HexCodes';
 
@@ -77,5 +77,19 @@ export type ResetSetup = (
 export type WinSetup = (
     emitter: NativeEventEmitter,
     showModal: boolean,
-    setShowModal: ParamCallback<boolean>
+    setShowModal: ParamCallback<boolean>,
+    level: number
+) => EventCallback;
+
+export type OnSelectColor = (
+    setSelectedColors: Dispatch<SetStateAction<string[]>>,
+    colorsLength?: number
+) => ParamCallback<string>;
+
+export type OnUndoSelectedColor = (
+    setSelectedColors: Dispatch<SetStateAction<string[]>>
+) => EventCallback;
+
+export type OnResetSelectedColors = (
+    setSelectedColors: Dispatch<SetStateAction<string[]>>
 ) => EventCallback;

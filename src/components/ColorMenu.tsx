@@ -1,5 +1,6 @@
 import { JSX, useEffect, useState } from 'react';
 import {
+    EmitterSubscription,
     NativeEventEmitter,
     StyleSheet,
     View,
@@ -7,7 +8,17 @@ import {
 } from 'react-native';
 import ColorList from '@/components/ColorList';
 import { HexCodes } from '@/constants/HexCodes';
-import { ParamCallback, Events } from '@/constants/Events';
+import {
+    AddColorSetup,
+    EventCallback,
+    Events,
+    OnResetSelectedColors,
+    OnSelectColor,
+    OnUndoSelectedColor,
+    ParamCallback,
+    ResetSetup,
+    UndoColorSetup
+} from '@/constants/Events';
 import { PropComponent, Props } from '@/components/PropComponent';
 
 interface ColorMenuProps extends Props {
@@ -26,75 +37,119 @@ const getOnPressHandler: PressHandler = (
     };
 };
 
+const getSelectColorHandler: OnSelectColor = (
+    setSelectedColors,
+    colorsLength?: number
+): ParamCallback<string> => {
+    return (hexCode: string): void => {
+        setSelectedColors((prev: string[]) => {
+            if (prev.includes(hexCode)) return prev;
+            const next: string[] = prev.concat(hexCode);
+            if (colorsLength && next.length >= colorsLength) {
+                return [];
+            }
+            return next;
+        });
+    };
+};
+
+const getUndoSelectedColorHandler: OnUndoSelectedColor = (
+    setSelectedColors
+): EventCallback => {
+    return (): void => {
+        setSelectedColors((prev: string[]) => prev.slice(0, -1));
+    };
+};
+
+const getResetSelectedColorsHandler: OnResetSelectedColors = (
+    setSelectedColors
+): EventCallback => {
+    return (): void => {
+        setSelectedColors([]);
+    };
+};
+
+const getAddColorSetup: AddColorSetup = (
+    emitter: NativeEventEmitter,
+    onAddColor: ParamCallback<string>
+): EventCallback => {
+    return (): (() => void) => {
+        const subscription: EmitterSubscription = emitter.addListener(
+            Events.ADD_COLOR,
+            onAddColor
+        );
+
+        return () => subscription.remove();
+    };
+};
+
+const getUndoColorSetup: UndoColorSetup = (
+    emitter: NativeEventEmitter,
+    onUndoColor: EventCallback
+): EventCallback => {
+    return (): (() => void) => {
+        const subscription: EmitterSubscription = emitter.addListener(
+            Events.UNDO_COLOR,
+            onUndoColor
+        );
+
+        return () => subscription.remove();
+    };
+};
+
+const getResetSetup: ResetSetup = (
+    emitter: NativeEventEmitter,
+    onReset: ParamCallback<number>
+): EventCallback => {
+    return (): (() => void) => {
+        const subscription: EmitterSubscription = emitter.addListener(
+            Events.RESET_SETS,
+            onReset
+        );
+
+        return () => subscription.remove();
+    };
+};
+
 const ColorMenu: PropComponent<ColorMenuProps> = (
     props: ColorMenuProps
 ): JSX.Element => {
     const { emitter, availableColors, colorsLength } = props;
     const [selectedColors, setSelectedColors] = useState<string[]>([]);
 
-    /**
-     * TODO: refactor these useEffect hooks following the examples in PlayScreen.tsx and SetList.tsx
-     * - extract the listener to a constant
-     * - add a type for the listener to the Events.ts file as shown in it
-     * - extract the effect to a constant and pass the listener using a closure
-     * - when calling addListener, set the type of the constant which contains the subscription
-     */
+    const onSelectColor: ParamCallback<string> = getSelectColorHandler(
+        setSelectedColors,
+        colorsLength
+    );
+    const onUndoSelectedColor: EventCallback =
+        getUndoSelectedColorHandler(setSelectedColors);
+    const onResetSelectedColors: EventCallback =
+        getResetSelectedColorsHandler(setSelectedColors);
 
-    // TODO: explain to me why this hook is needed and if it's not, remove it
     useEffect(() => {
         setSelectedColors([]);
     }, [availableColors, colorsLength]);
 
-    useEffect(() => {
-        const addSub = emitter.addListener(
-            Events.ADD_COLOR,
-            (hexCode: string) => {
-                setSelectedColors((prev) => {
-                    if (prev.includes(hexCode)) return prev;
-                    const next = prev.concat(hexCode);
-                    if (colorsLength && next.length >= colorsLength) {
-                        return [];
-                    }
-                    return next;
-                });
-            }
-        );
+    useEffect(getAddColorSetup(emitter, onSelectColor), [
+        emitter,
+        colorsLength
+    ]);
 
-        return () => {
-            addSub.remove();
-        };
-    }, [emitter, colorsLength]);
+    useEffect(getUndoColorSetup(emitter, onUndoSelectedColor), [emitter]);
 
-    useEffect(() => {
-        const undoSub = emitter.addListener(Events.UNDO_COLOR, () => {
-            setSelectedColors((prev) => prev.slice(0, -1));
-        });
-
-        return () => {
-            undoSub.remove();
-        };
-    }, [emitter]);
-
-    useEffect(() => {
-        const resetSub = emitter.addListener(Events.RESET_SETS, () => {
-            setSelectedColors([]);
-        });
-
-        return () => {
-            resetSub.remove();
-        };
-    }, [emitter]);
+    useEffect(getResetSetup(emitter, onResetSelectedColors), [emitter]);
     const hexCodes: string[] = Object.values(HexCodes).slice(
         0,
         availableColors
     );
     const onPress: ParamCallback<string> = getOnPressHandler(emitter);
-    const { width } = useWindowDimensions();
-    const isSplit = width < 640 && hexCodes.length > 5;
-    // TODO: add types
-    const topRowCount = Math.ceil(hexCodes.length / 2);
-    const topRowColors = isSplit ? hexCodes.slice(0, topRowCount) : hexCodes;
-    const bottomRowColors = isSplit ? hexCodes.slice(topRowCount) : [];
+    const { width }: { width: number } = useWindowDimensions();
+    const isSplit: boolean = width < 640 && hexCodes.length > 5;
+    const topRowCount: number = Math.ceil(hexCodes.length / 2);
+    const topRowColors: string[] = isSplit
+        ? hexCodes.slice(0, topRowCount)
+        : hexCodes;
+    const bottomRowColors: string[] = isSplit ? hexCodes.slice(topRowCount) : [];
 
     return (
         <View style={styles.dockWrapper}>
