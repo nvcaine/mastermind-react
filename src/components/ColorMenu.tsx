@@ -45,9 +45,9 @@ const getSelectColorHandler: OnSelectColor = (
     return (hexCode: string): void => {
         if (selectedColors.includes(hexCode)) return;
         const next: string[] = selectedColors.concat(hexCode);
-        setSelectedColors(
-            colorsLength && next.length >= colorsLength ? [] : next
-        );
+        const updatedColors: string[] =
+            colorsLength && next.length >= colorsLength ? [] : next;
+        setSelectedColors(updatedColors);
     };
 };
 
@@ -72,7 +72,7 @@ const getAddColorSetup: AddColorSetup = (
     emitter: NativeEventEmitter,
     onAddColor: ParamCallback<string>
 ): EventCallback => {
-    return (): (() => void) => {
+    return (): EventCallback => {
         const subscription: EmitterSubscription = emitter.addListener(
             Events.ADD_COLOR,
             onAddColor
@@ -86,7 +86,7 @@ const getUndoColorSetup: UndoColorSetup = (
     emitter: NativeEventEmitter,
     onUndoColor: EventCallback
 ): EventCallback => {
-    return (): (() => void) => {
+    return (): EventCallback => {
         const subscription: EmitterSubscription = emitter.addListener(
             Events.UNDO_COLOR,
             onUndoColor
@@ -100,7 +100,7 @@ const getResetSetup: ResetSetup = (
     emitter: NativeEventEmitter,
     onReset: ParamCallback<number>
 ): EventCallback => {
-    return (): (() => void) => {
+    return (): EventCallback => {
         const subscription: EmitterSubscription = emitter.addListener(
             Events.RESET_SETS,
             onReset
