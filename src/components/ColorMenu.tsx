@@ -126,24 +126,34 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     const onResetSelectedColors: EventCallback =
         getResetSelectedColorsHandler(setSelectedColors);
 
+    const addColorEffect: EventCallback = getAddColorSetup(
+        emitter,
+        onSelectColor
+    );
+    const undoColorEffect: EventCallback = getUndoColorSetup(
+        emitter,
+        onUndoSelectedColor
+    );
+    const resetEffect: EventCallback = getResetSetup(
+        emitter,
+        onResetSelectedColors
+    );
+
     useEffect(() => {
         setSelectedColors([]);
     }, [availableColors, colorsLength]);
 
-    useEffect(getAddColorSetup(emitter, onSelectColor), [
-        emitter,
-        colorsLength
-    ]);
+    useEffect(addColorEffect, [emitter, colorsLength]);
 
-    useEffect(getUndoColorSetup(emitter, onUndoSelectedColor), [emitter]);
+    useEffect(undoColorEffect, [emitter]);
 
-    useEffect(getResetSetup(emitter, onResetSelectedColors), [emitter]);
+    useEffect(resetEffect, [emitter]);
     const hexCodes: string[] = Object.values(HexCodes).slice(
         0,
         availableColors
     );
     const onPress: ParamCallback<string> = getOnPressHandler(emitter);
-    const { width }: { width: number } = useWindowDimensions();
+    const { width } = useWindowDimensions();
     const isSplit: boolean = width < 640 && hexCodes.length > 5;
     const topRowCount: number = Math.ceil(hexCodes.length / 2);
     const topRowColors: string[] = isSplit
