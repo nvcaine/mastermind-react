@@ -190,7 +190,16 @@ const SetList: PropComponent<SetListProps> = (
     useEffect(resetSetup, []);
 
     return (
-        <View style={styles.container}>
+        <View
+            style={[
+                styles.container,
+                props.theme && {
+                    backgroundColor: props.theme.bg,
+                    borderColor: props.theme.border,
+                    borderWidth: 1
+                }
+            ]}
+        >
             <ScrollView
                 style={styles.scrollView}
                 contentContainerStyle={styles.scrollContent}

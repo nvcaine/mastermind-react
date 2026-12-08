@@ -170,7 +170,13 @@ const ColorMenu: PropComponent<ColorMenuProps> = (
     return (
         <View style={styles.dockWrapper}>
             <View
-                style={[styles.dock, theme && { borderColor: theme.border }]}
+                style={[
+                    styles.dock,
+                    theme && {
+                        backgroundColor: theme.bg,
+                        borderColor: theme.border
+                    }
+                ]}
             >
                 {/* Color swatches */}
                 <View style={styles.paletteContainer}>
